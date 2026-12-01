@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "model_files" / "book_recommender.joblib"
+MODEL_PATH = ROOT / "book_recommender.joblib"
 
 
 @st.cache_resource(show_spinner="Loading the trained recommendation model…")
