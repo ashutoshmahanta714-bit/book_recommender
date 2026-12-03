@@ -30,10 +30,7 @@ model = load_model()
 meta = model["meta"]
 metrics = model["test_metrics"]
 
-m1, m2, m3 = st.columns(3)
-m1.metric("Books in Catalogue", f"{len(meta):,}")
-m2.metric("Test NDCG@10", f"{float(metrics.get('NDCG@10', 0)):.4f}")
-m3.metric("Catalog Coverage", f"{float(metrics.get('Catalog_Coverage', 0)):.1%}")
+st.metric("Books in Catalogue", f"{len(meta):,}")
 
 st.subheader("Find Similar Books")
 labels = [f"{row['Title']} — {row['Author']} [{row['ISBN']}]" for _, row in meta.iterrows()]
